@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piss Boy — what this website can see</title>
+<style>
+  :root{
+    --bg: #0a0b0d;
+    --bg-2: #121317;
+    --card: #16181d;
+    --card-border: #262932;
+    --text: #e6e6ea;
+    --text-dim: #9a9ea8;
+    --text-dimmer: #6b6f78;
+    --accent: #ff3b3b;
+    --accent-dim: #a12525;
+    --good: #4ade80;
+    --warn: #fbbf24;
+    --bad: #ff5c5c;
+    --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+  *{ box-sizing: border-box; }
+  html,body{
+    margin:0; padding:0;
+    background: radial-gradient(1200px 800px at 50% -10%, #1a1c22 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  a { color: var(--warn); }
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 18px 80px;
+  }
+  header.hero{
+    text-align:center;
+    padding: 36px 10px 24px;
+    position: relative;
+  }
+  .eye{
+    font-size: 40px;
+    display:block;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 0 14px rgba(255,59,59,0.35));
+    animation: blink 6s infinite;
+  }
+  @keyframes blink{
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.05); }
+  }
+  h1{
+    font-family: var(--mono);
+    font-size: clamp(28px, 6vw, 46px);
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+  h1 .drip{ color: var(--accent); }
+  .tagline{
+    color: var(--text-dim);
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: 15px;
+  }
+  .runall{
+    display:flex; justify-content:center; margin-top: 22px;
+  }
+  button.big{
+    background: linear-gradient(180deg, var(--accent) 0%, #c72b2b 100%);
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255,59,59,0.25);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  button.big:hover{ transform: translateY(-1px); box-shadow: 0 10px 30px rgba(255,59,59,0.35); }
+  button.big:active{ transform: translateY(0px); }
+
+  section.card{
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 22px 22px 24px;
+    margin: 20px 0;
+  }
+  section.card h2{
+    margin: 0 0 6px;
+    font-size: 19px;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+  section.card h2 .num{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--bg);
+    background: var(--text-dim);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display:inline-flex; align-items:center; justify-content:center;
+    flex: none;
+  }
+  .sub{
+    color: var(--text-dim);
+    font-size: 13.5px;
+    margin: 0 0 16px;
+  }
+  .row-actions{
+    margin-bottom: 14px;
+  }
+  button.small{
+    background: var(--bg-2);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button.small:hover{ border-color: var(--text-dimmer); }
+  button.small:disabled{ opacity: 0.5; cursor: default; }
+
+  .result-box{
+    background: var(--bg-2);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 20px;
+  }
+  .verdict{
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    border-left: 4px solid var(--text-dimmer);
+    background: var(--bg-2);
+  }
+  .verdict.good{ border-left-color: var(--good); }
+  .verdict.warn{ border-left-color: var(--warn); }
+  .verdict.bad{ border-left-color: var(--bad); }
+  .verdict b{ display:block; margin-bottom:4px; }
+
+  table.kv{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 4px;
+  }
+  table.kv td{
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  table.kv td:first-child{
+    color: var(--text-dim);
+    width: 42%;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  table.kv td:last-child{
+    font-family: var(--mono);
+    word-break: break-word;
+  }
+
+  .pill{
+    display:inline-block;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bg-2);
+    border: 1px solid var(--card-border);
+    color: var(--text-dim);
+    margin-left: 6px;
+  }
+  .pill.granted{ color: var(--bad); border-color: var(--bad); }
+  .pill.denied{ color: var(--good); border-color: var(--good); }
+  .pill.prompt{ color: var(--warn); border-color: var(--warn); }
+  .pill.unsupported{ color: var(--text-dimmer); }
+
+  .caveat{
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--text-dimmer);
+    border-top: 1px dashed var(--card-border);
+    padding-top: 10px;
+  }
+  .spinner{
+    display:inline-block;
+    width: 12px; height:12px;
+    border: 2px solid var(--text-dimmer);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-right: 8px;
+    vertical-align: -1px;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  canvas#fpCanvas{ display:none; }
+
+  footer{
+    text-align:center;
+    color: var(--text-dimmer);
+    font-size: 12.5px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--card-border);
+  }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 480px){
+    section.card{ padding: 18px 14px 20px; }
+    table.kv td:first-child{ width: 46%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eye" aria-hidden="true">👁️</span>
+    <h1>PISS<span class="drip">BOY</span></h1>
+    <p class="tagline">Everything on this page runs locally, in your browser, right now. Nothing is sent to us — because there is no "us" server. It's just showing you what <em>any</em> website could quietly learn about you.</p>
+    <div class="runall">
+      <button class="big" id="runAllBtn" type="button">Run every check</button>
+    </div>
+  </header>
+
+  <!-- 1. PUBLIC IP -->
+  <section class="card" id="section-ip">
+    <h2><span class="num">1</span> Public IP address</h2>
+    <p class="sub">The address every website sees you connect from — the one your VPN, if you have one, is supposed to hide.</p>
+    <div class="row-actions">
+      <button class="small" id="ipBtn" type="button">Check my public IP</button>
+    </div>
+    <div class="result-box" id="ipResult">Not checked yet.</div>
+  </section>
+
+  <!-- 2. WEBRTC LEAK -->
+  <section class="card" id="section-webrtc">
+    <h2><span class="num">2</span> WebRTC leak test</h2>
+    <p class="sub">The headline feature. A VPN reroutes normal web traffic, but WebRTC (used for video calls, etc.) can independently ask your network for IP addresses — sometimes revealing your <em>real</em> IP even while a VPN is "on" and hiding it everywhere else.</p>
+    <div class="row-actions">
+      <button class="small" id="webrtcBtn" type="button">Run WebRTC leak test</button>
+    </div>
+    <div class="result-box" id="webrtcResult">Not checked yet.</div>
+    <div class="verdict" id="webrtcVerdict" style="display:none;"></div>
+  </section>
+
+  <!-- 3. FINGERPRINT -->
+  <section class="card" id="section-fp">
+    <h2><span class="num">3</span> Fingerprint surface</h2>
+    <p class="sub">None of this requires permission — it's handed over for free the instant a page loads. Combined, these details can narrow "some anonymous visitor" down to "probably this one specific device."</p>
+    <div class="row-actions">
+      <button class="small" id="fpBtn" type="button">Scan my fingerprint</button>
+    </div>
+    <div class="result-box" id="fpCanvasHash">Not checked yet.</div>
+    <table class="kv" id="fpTable" style="display:none;"></table>
+    <div class="verdict" id="fpVerdict" style="display:none;"></div>
+    <canvas id="fpCanvas" width="280" height="60"></canvas>
+  </section>
+
+  <!-- 4. DNS -->
+  <section class="card" id="section-dns">
+    <h2><span class="num">4</span> DNS resolver check <span style="color:var(--text-dimmer); font-weight:400;">(best-effort)</span></h2>
+    <p class="sub">Be honest about this one: a real DNS leak test needs a backend server that watches which resolver a unique, freshly-made hostname arrives through. This page has no backend. What it does instead is ask two well-known public DoH (DNS-over-HTTPS) resolvers directly, from your browser, and show you what each one answers. That tells you almost nothing about which DNS server your OS or VPN actually uses for ordinary browsing — see the caveat below before drawing conclusions.</p>
+    <div class="row-actions">
+      <button class="small" id="dnsBtn" type="button">Run best-effort DNS check</button>
+    </div>
+    <div class="result-box" id="dnsResult">Not checked yet.</div>
+    <div class="caveat">
+      <b style="color:var(--text-dim);">Why this isn't a real leak test:</b> Browser JS can only make normal HTTPS requests. Querying a DoH endpoint like <code>cloudflare-dns.com</code> happens entirely over HTTPS and completely bypasses whatever DNS resolver your operating system or VPN is configured to use for regular traffic — so a "leak" here would just mean the request itself went through your VPN's tunnel or not, which is a different question. A trustworthy DNS leak test generates a unique random subdomain, has a server you control log every incoming resolution, and reports which resolver(s) actually showed up. That needs a backend — see the README for a round-2 plan.
+    </div>
+  </section>
+
+  <!-- 5. PERMISSIONS -->
+  <section class="card" id="section-perms">
+    <h2><span class="num">5</span> Permissions snapshot</h2>
+    <p class="sub">What this page's origin currently has permission to access, right now, in this browser profile. This is <b>not</b> a full audit — it only reflects this one origin, not every site you've ever granted camera or location access to.</p>
+    <div class="row-actions">
+      <button class="small" id="permBtn" type="button">Check permissions</button>
+    </div>
+    <table class="kv" id="permTable" style="display:none;"></table>
+    <div class="result-box" id="permResult">Not checked yet.</div>
+    <div class="caveat">
+      <b style="color:var(--text-dim);">Round-2 idea:</b> a browser extension could enumerate permissions <i>across every site</i> you've granted them to, and flag ones you forgot about. A single web page fundamentally cannot do that — the permissions API is scoped per-origin by design (which is a good thing, security-wise).
+    </div>
+  </section>
+
+  <footer>
+    <p>Piss Boy — part of <b>toolbox</b>, a small pile of honest alternatives to creepy software.</p>
+    <p>No analytics, no cookies, no server. View source any time — it's one file.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+    });
+  }
+  function setLoading(el, label){
+    el.innerHTML = '<span class="spinner"></span>' + esc(label || "Working...");
+  }
+  function kvRows(table, pairs){
+    table.style.display = "table";
+    table.innerHTML = pairs.map(function(p){
+      return "<tr><td>" + esc(p[0]) + "</td><td>" + p[1] + "</td></tr>";
+    }).join("");
+  }
+
+  /* ---------- 1. Public IP ---------- */
+  var ipBtn = $("ipBtn"), ipResult = $("ipResult");
+  var publicIP = null;
+  async function checkIP(){
+    setLoading(ipResult, "Asking api.ipify.org...");
+    ipBtn.disabled = true;
+    try{
+      var res = await fetch("https://api.ipify.org?format=json", { cache: "no-store" });
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      var data = await res.json();
+      if(typeof data.ip !== "string" || !data.ip){
+        throw new Error("unexpected response shape");
+      }
+      publicIP = data.ip;
+      ipResult.textContent = "Your public IP address: " + data.ip +
+        "\n\nThis is what every website, ad network, and analytics script sees on every request you make, unless it's masked by a VPN or proxy.";
+    }catch(err){
+      ipResult.textContent = "Couldn't reach api.ipify.org (" + err.message + ").\nThis can happen if you're offline, a firewall/extension blocked it, or the API is down. Try again in a moment.";
+    }finally{
+      ipBtn.disabled = false;
+    }
+  }
+  ipBtn.addEventListener("click", checkIP);
+
+  /* ---------- 2. WebRTC leak test ---------- */
+  var webrtcBtn = $("webrtcBtn"), webrtcResult = $("webrtcResult"), webrtcVerdict = $("webrtcVerdict");
+
+  var IPV4_RE = /\b(?:\d{1,3}\.){3}\d{1,3}\b/;
+  var IPV6_RE = /\b[0-9a-fA-F:]{2,}(?:%[A-Za-z0-9_.-]+)?\b/;
+
+  function isValidIPv4(s){
+    var parts = s.split(".");
+    return parts.length === 4 && parts.every(function(p){
+      return /^\d{1,3}$/.test(p) && Number(p) >= 0 && Number(p) <= 255;
+    });
+  }
+
+  function isValidIPv6(s){
+    if(s.indexOf(":") === -1) return false;
+    try{
+      new URL("http://[" + s.replace(/%.*/, "") + "]/");
+      return true;
+    }catch(e){
+      return false;
+    }
+  }
+
+  function extractIP(candidateStr){
+    // ICE candidate format: "candidate:... <foundation> 1 udp <priority> <ip> <port> typ <type> ..."
+    var parts = candidateStr.split(" ");
+    // address is typically parts[4]
+    var addr = parts[4] || "";
+    if(isValidIPv4(addr) || isValidIPv6(addr) || addr.indexOf(".local") !== -1){
+      return addr;
+    }
+    // fallback: regex scan the whole string
+    var m4 = candidateStr.match(IPV4_RE);
+    if(m4 && isValidIPv4(m4[0])) return m4[0];
+    var m6 = candidateStr.match(IPV6_RE);
+    if(m6 && isValidIPv6(m6[0])) return m6[0];
+    return null;
+  }
+
+  function candType(candidateStr){
+    var m = candidateStr.match(/ typ ([a-z]+)/);
+    return m ? m[1] : "unknown";
+  }
+
+  function runWebRTC(){
+    return new Promise(function(resolve){
+      if(!window.RTCPeerConnection){
+        resolve({ supported: false, candidates: [] });
+        return;
+      }
+      var pc;
+      try{
+        pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+      }catch(e){
+        resolve({ supported: false, candidates: [], error: e.message });
+        return;
+      }
+      var found = [];
+      var done = false;
+
+      function finish(){
+        if(done) return;
+        done = true;
+        try{ pc.close(); }catch(e){}
+        resolve({ supported: true, candidates: found });
+      }
+
+      pc.onicecandidate = function(evt){
+        if(evt.candidate && evt.candidate.candidate){
+          var raw = evt.candidate.candidate;
+          var ip = extractIP(raw);
+          var type = candType(raw);
+          if(ip){
+            found.push({ ip: ip, type: type, raw: raw });
+          }
+        } else if(evt.candidate === null || (evt.candidate && !evt.candidate.candidate)){
+          // end of candidates
+          finish();
+        }
+      };
+
+      // need a data channel or media line for candidates to actually gather
+      try{ pc.createDataChannel("pissboy-probe"); }catch(e){}
+
+      pc.createOffer().then(function(offer){
+        return pc.setLocalDescription(offer);
+      }).catch(function(e){
+        finish();
+      });
+
+      // safety timeout in case onicecandidate(null) never fires
+      setTimeout(finish, 4000);
+    });
+  }
+
+  async function checkWebRTC(){
+    setLoading(webrtcResult, "Gathering ICE candidates via STUN...");
+    webrtcVerdict.style.display = "none";
+    webrtcBtn.disabled = true;
+    try{
+      var out = await runWebRTC();
+      if(!out.supported){
+        webrtcResult.textContent = "WebRTC isn't available in this browser/context, so this particular leak vector doesn't apply here." + (out.error ? ("\n(" + out.error + ")") : "");
+        webrtcVerdict.className = "verdict good";
+        webrtcVerdict.style.display = "block";
+        webrtcVerdict.innerHTML = "<b>Nothing to leak</b>WebRTC is unavailable, so this technique can't expose an IP on this browser.";
+        return;
+      }
+      if(out.candidates.length === 0){
+        webrtcResult.textContent = "No ICE candidates were gathered within the timeout.\nThis usually means WebRTC is blocked by a browser setting or extension (some privacy browsers/extensions do this on purpose) — which is actually good news for you.";
+        webrtcVerdict.className = "verdict good";
+        webrtcVerdict.style.display = "block";
+        webrtcVerdict.innerHTML = "<b>No leak detected</b>Either WebRTC candidate gathering is blocked, or your network/browser configuration prevented it from returning addresses. If you expected a VPN to be active, this is the result you want.";
+        return;
+      }
+
+      // de-dupe by ip+type
+      var seen = {};
+      var uniq = [];
+      out.candidates.forEach(function(c){
+        var key = c.ip + "|" + c.type;
+        if(!seen[key]){ seen[key] = true; uniq.push(c); }
+      });
+
+      var lines = uniq.map(function(c){
+        var label = c.type === "host" ? "local/private (LAN)" :
+                    c.type === "srflx" ? "server-reflexive (your PUBLIC-facing IP, via STUN)" :
+                    c.type === "relay" ? "relay (TURN server address, not yours)" :
+                    c.type;
+        var mdns = c.ip.indexOf(".local") !== -1 ? "  [mDNS-obfuscated hostname, not a raw IP]" : "";
+        return c.ip + "  —  " + label + mdns;
+      });
+      webrtcResult.textContent = lines.join("\n");
+
+      var srflx = uniq.filter(function(c){ return c.type === "srflx" && c.ip.indexOf(".local") === -1; });
+      var host = uniq.filter(function(c){ return c.type === "host" && c.ip.indexOf(".local") === -1; });
+      var mdnsHost = uniq.filter(function(c){ return c.type === "host" && c.ip.indexOf(".local") !== -1; });
+
+      var srflxIPs = srflx.map(function(c){return c.ip;});
+      var sameAsPublic = publicIP && srflxIPs.indexOf(publicIP) !== -1 && srflxIPs.length === 1;
+
+      if(sameAsPublic){
+        webrtcVerdict.className = "verdict warn";
+        webrtcVerdict.style.display = "block";
+        webrtcVerdict.innerHTML = "<b>Public IP exposed via STUN</b>" +
+          "WebRTC reported the same public IP shown in section 1 (" + esc(srflxIPs.join(", ")) + "). That is normal without a VPN; it is only concerning if you expected WebRTC to be blocked entirely.";
+      } else if(srflx.length > 0){
+        webrtcVerdict.className = "verdict bad";
+        webrtcVerdict.style.display = "block";
+        webrtcVerdict.innerHTML = "<b>Possible leak: a public IP was exposed via STUN</b>" +
+          "The address" + (srflx.length > 1 ? "es " : " ") + srflx.map(function(c){return c.ip;}).join(", ") +
+          " came back as a server-reflexive candidate — that's the IP your router/network presents to the outside world. " +
+          "If you're using a VPN and expect your traffic to appear to come from a different country/IP than this, and it doesn't match, WebRTC has leaked your real network IP around the VPN tunnel. Compare it against the address shown in section 1.";
+      } else if(host.length > 0){
+        webrtcVerdict.className = "verdict warn";
+        webrtcVerdict.style.display = "block";
+        webrtcVerdict.innerHTML = "<b>Only raw local IPs exposed</b>" +
+          "No public (STUN-reflexive) address came back, but a raw local network IP (" + esc(host.map(function(c){return c.ip;}).join(", ")) +
+          ") did. That's mostly harmless on its own (it's your LAN address), but it does confirm WebRTC candidate gathering isn't blocked, and combined with other signals it can still help identify or fingerprint a device on a shared network.";
+      } else if(mdnsHost.length > 0){
+        webrtcVerdict.className = "verdict good";
+        webrtcVerdict.style.display = "block";
+        webrtcVerdict.innerHTML = "<b>Good: modern mDNS obfuscation is active</b>" +
+          "Your browser replaced your real local IP with a random <code>.local</code> hostname instead of exposing it directly, and no public IP leaked via STUN. This is Chrome/Firefox's built-in mitigation working as intended.";
+      } else {
+        webrtcVerdict.className = "verdict warn";
+        webrtcVerdict.style.display = "block";
+        webrtcVerdict.innerHTML = "<b>Candidates gathered, unclear result</b>Some ICE candidates came back but didn't match the usual patterns — check the raw list above.";
+      }
+    }catch(err){
+      webrtcResult.textContent = "WebRTC test failed: " + err.message;
+    }finally{
+      webrtcBtn.disabled = false;
+    }
+  }
+  webrtcBtn.addEventListener("click", checkWebRTC);
+
+  /* ---------- 3. Fingerprint ---------- */
+  var fpBtn = $("fpBtn"), fpCanvasHash = $("fpCanvasHash"), fpTable = $("fpTable"), fpVerdict = $("fpVerdict");
+
+  function simpleHash(str){
+    // deterministic, fast, non-cryptographic fallback hash (djb2-ish)
+    var h = 5381;
+    for(var i = 0; i < str.length; i++){
+      h = ((h << 5) + h) + str.charCodeAt(i);
+      h = h & 0xffffffff;
+    }
+    return (h >>> 0).toString(16).padStart(8, "0");
+  }
+
+  async function hashString(str){
+    if(window.crypto && window.crypto.subtle && window.isSecureContext){
+      try{
+        var enc = new TextEncoder().encode(str);
+        var digest = await window.crypto.subtle.digest("SHA-256", enc);
+        var bytes = Array.from(new Uint8Array(digest));
+        return bytes.map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+      }catch(e){
+        return simpleHash(str);
+      }
+    }
+    return simpleHash(str);
+  }
+
+  function drawCanvasFingerprint(){
+    var canvas = $("fpCanvas");
+    var ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.textBaseline = "top";
+    ctx.font = "16px 'Arial'";
+    ctx.fillStyle = "#f60";
+    ctx.fillRect(10, 5, 100, 20);
+    ctx.fillStyle = "#069";
+    ctx.fillText("pissboy fp 🔍", 2, 15);
+    ctx.fillStyle = "rgba(102, 200, 0, 0.7)";
+    ctx.fillText("pissboy fp 🔍", 4, 17);
+    ctx.beginPath();
+    ctx.arc(220, 30, 20, 0, Math.PI * 2, true);
+    ctx.fillStyle = "rgba(255,0,255,0.5)";
+    ctx.fill();
+    return canvas.toDataURL();
+  }
+
+  async function scanFingerprint(){
+    setLoading(fpCanvasHash, "Rendering canvas + reading navigator...");
+    fpBtn.disabled = true;
+    fpVerdict.style.display = "none";
+    try{
+      var dataUrl = drawCanvasFingerprint();
+      var hash = await hashString(dataUrl);
+      fpCanvasHash.textContent = "Canvas fingerprint hash: " + hash +
+        "\n(Two devices/browsers with identical hardware+software rendering stacks will usually produce the exact same hash. Different GPU, OS font rendering, or browser build → different hash.)";
+
+      var nav = navigator;
+      var scr = screen;
+      var tz = "unknown";
+      try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){}
+
+      var rows = [
+        ["userAgent", esc(nav.userAgent || "n/a")],
+        ["platform", esc(nav.platform || "n/a")],
+        ["language / languages", esc((nav.language || "n/a") + "  /  " + (nav.languages ? nav.languages.join(", ") : "n/a"))],
+        ["hardwareConcurrency (CPU cores)", esc(nav.hardwareConcurrency != null ? nav.hardwareConcurrency : "not exposed")],
+        ["deviceMemory (GB, approx)", esc(nav.deviceMemory != null ? nav.deviceMemory : "not exposed by this browser")],
+        ["screen resolution", esc(scr.width + " × " + scr.height + " (avail " + scr.availWidth + " × " + scr.availHeight + ")")],
+        ["color depth / pixel depth", esc(scr.colorDepth + " / " + scr.pixelDepth)],
+        ["device pixel ratio", esc(window.devicePixelRatio || "n/a")],
+        ["timezone", esc(tz)],
+        ["timezone offset (min)", esc(new Date().getTimezoneOffset())],
+        ["touch support", esc(("ontouchstart" in window || (nav.maxTouchPoints||0) > 0) ? "yes (maxTouchPoints: " + (nav.maxTouchPoints||0) + ")" : "no")],
+        ["cookies enabled", esc(nav.cookieEnabled ? "yes" : "no")],
+        ["do-not-track header", esc(nav.doNotTrack || "not set")]
+      ];
+      kvRows(fpTable, rows);
+
+      // rough, informal "how identifiable" heuristic — not real entropy math
+      var signalCount = 0;
+      if(nav.hardwareConcurrency != null) signalCount++;
+      if(nav.deviceMemory != null) signalCount++;
+      if(hash) signalCount++;
+      signalCount += 3; // UA, screen res, timezone are basically always present
+
+      var verdictClass = signalCount >= 5 ? "bad" : "warn";
+      fpVerdict.className = "verdict " + verdictClass;
+      fpVerdict.style.display = "block";
+      fpVerdict.innerHTML = "<b>Plain-language read</b>" +
+        "None of the table above required a permission prompt — a page gets all of it just by loading. On its own, screen resolution or timezone is common and not very identifying. " +
+        "But this specific <i>combination</i> (canvas hash + CPU cores + memory + screen size + timezone + UA string) narrows down 'some visitor' to a much smaller pool of plausible devices — for a lot of people, small enough to be effectively unique without ever setting a cookie. That's the whole trick behind fingerprinting-based tracking: no single fact is damning, the bundle is.";
+    }catch(err){
+      fpCanvasHash.textContent = "Fingerprint scan failed: " + err.message;
+    }finally{
+      fpBtn.disabled = false;
+    }
+  }
+  fpBtn.addEventListener("click", scanFingerprint);
+
+  /* ---------- 4. DNS (best-effort) ---------- */
+  var dnsBtn = $("dnsBtn"), dnsResult = $("dnsResult");
+  var DNS_TEST_HOST = "cloudflare.com";
+
+  async function queryDoH(endpoint, name){
+    var url = endpoint + "?name=" + encodeURIComponent(name) + "&type=A";
+    var res = await fetch(url, { headers: { "Accept": "application/dns-json" }, cache: "no-store" });
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    var data = await res.json();
+    var answers = (data.Answer || []).filter(function(a){ return a.type === 1; }).map(function(a){ return a.data; });
+    return answers;
+  }
+
+  async function checkDNS(){
+    setLoading(dnsResult, "Querying cloudflare-dns.com and dns.google...");
+    dnsBtn.disabled = true;
+    try{
+      var results = await Promise.allSettled([
+        queryDoH("https://cloudflare-dns.com/dns-query", DNS_TEST_HOST),
+        queryDoH("https://dns.google/resolve", DNS_TEST_HOST)
+      ]);
+
+      var lines = [];
+      lines.push("Test hostname: " + DNS_TEST_HOST);
+      lines.push("");
+
+      var cf = results[0], gg = results[1];
+      lines.push("Cloudflare DoH (cloudflare-dns.com):");
+      lines.push(cf.status === "fulfilled" ? "  " + (cf.value.join(", ") || "no A records returned") : "  failed — " + cf.reason.message);
+      lines.push("");
+      lines.push("Google DoH (dns.google):");
+      lines.push(gg.status === "fulfilled" ? "  " + (gg.value.join(", ") || "no A records returned") : "  failed — " + gg.reason.message);
+      lines.push("");
+
+      if(cf.status === "fulfilled" && gg.status === "fulfilled"){
+        var same = JSON.stringify(cf.value.slice().sort()) === JSON.stringify(gg.value.slice().sort());
+        lines.push(same
+          ? "Both resolvers returned the same address(es). That's expected and doesn't confirm or rule out anything about your default DNS setup — see the caveat above."
+          : "The two resolvers returned different addresses. Most likely explanation: cloudflare.com is served from a CDN, and different resolvers get routed to different edge nodes/geolocations — not evidence of a leak. See the caveat above for why this test can't actually detect a DNS leak.");
+      } else {
+        lines.push("At least one resolver failed to respond — could be network/firewall/extension blocking, or the endpoint being unreachable right now.");
+      }
+
+      dnsResult.textContent = lines.join("\n");
+    }catch(err){
+      dnsResult.textContent = "DNS check failed entirely: " + err.message;
+    }finally{
+      dnsBtn.disabled = false;
+    }
+  }
+  dnsBtn.addEventListener("click", checkDNS);
+
+  /* ---------- 5. Permissions ---------- */
+  var permBtn = $("permBtn"), permTable = $("permTable"), permResult = $("permResult");
+
+  function pillFor(state){
+    if(state === "granted") return '<span class="pill granted">granted</span>';
+    if(state === "denied") return '<span class="pill denied">denied</span>';
+    if(state === "prompt") return '<span class="pill prompt">prompt (ask each time)</span>';
+    return '<span class="pill unsupported">not queryable</span>';
+  }
+
+  async function checkPermissions(){
+    permResult.textContent = "";
+    setLoading(permResult, "Querying navigator.permissions for this origin...");
+    permBtn.disabled = true;
+    try{
+      var names = ["camera", "microphone", "geolocation", "notifications"];
+      var rows = [];
+      if(!navigator.permissions || !navigator.permissions.query){
+        permResult.textContent = "navigator.permissions isn't available in this browser/context — can't snapshot permission state here.";
+        permBtn.disabled = false;
+        return;
+      }
+      for(var i = 0; i < names.length; i++){
+        var name = names[i];
+        var stateHtml;
+        try{
+          var status = await navigator.permissions.query({ name: name });
+          stateHtml = pillFor(status.state);
+        }catch(e){
+          stateHtml = pillFor(null) + ' <span style="color:var(--text-dimmer); font-size:12px;">(' + esc(e.message) + ')</span>';
+        }
+        rows.push([name, stateHtml]);
+      }
+      kvRows(permTable, rows);
+      permResult.textContent = "Snapshot for this page's origin only, taken at " + new Date().toLocaleTimeString() + ".";
+    }catch(err){
+      permResult.textContent = "Permissions check failed: " + err.message;
+    }finally{
+      permBtn.disabled = false;
+    }
+  }
+  permBtn.addEventListener("click", checkPermissions);
+
+  /* ---------- Run all ---------- */
+  $("runAllBtn").addEventListener("click", async function(){
+    var btn = this;
+    btn.disabled = true;
+    var origLabel = btn.textContent;
+    btn.textContent = "Running everything...";
+    try{
+      await checkIP();
+      await checkWebRTC();
+      await scanFingerprint();
+      await checkDNS();
+      await checkPermissions();
+      document.getElementById("section-ip").scrollIntoView({ behavior: "smooth", block: "start" });
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origLabel;
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
